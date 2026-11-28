@@ -11,38 +11,38 @@
 :root {
     /* Near-black, moss and linen; bright green and red are kept for amounts */
     color-scheme: dark;
-    --bg: #111211;
-    --surface: #252a22;
-    --surface-2: #2e3429;
-    --border: #34392b;
-    --border-strong: #5e6848;
-    --text: #e8e5d5;
-    --text-2: #c4c3a5;
-    --muted: #a9af8c;
-    --accent: #465242;
-    --accent-hover: #5e6848;
-    --accent-soft: #34392b;
-    --on-accent: #e8e5d5;
-    --positive: #739a69;
-    --negative: #c4625c;
+    --bg: #0d100c;
+    --surface: #1e2618;
+    --surface-2: #293420;
+    --border: #3b492c;
+    --border-strong: #667a47;
+    --text: #f3f3e3;
+    --text-2: #d3d8b6;
+    --muted: #b3be91;
+    --accent: #778e44;
+    --accent-hover: #8aa350;
+    --accent-soft: #3b492c;
+    --on-accent: #f7f8ea;
+    --positive: #88c25c;
+    --negative: #e57164;
     --danger: #ff6a5c;
     --danger-soft: #402926;
     --warning: #e6d65a;
     --warning-soft: #383310;
-    --success-soft: #2d3829;
+    --success-soft: #2f421f;
 
     /* Chart series */
-    --series-income: #739a69;
-    --series-expense: #c4625c;
+    --series-income: #88c25c;
+    --series-expense: #e57164;
     --series-net: #e6d65a;
-    --grid: #34392b;
+    --grid: #3b492c;
 
     /* Ribbed glass of the banner */
     --banner:
         repeating-linear-gradient(90deg, rgba(255,255,255,.13) 0 3px, transparent 3px 11px, rgba(0,0,0,.18) 11px 14px),
-        radial-gradient(500px 240px at 48% 0, #5e6848, transparent 70%),
-        radial-gradient(600px 280px at 85% 90%, #465242, transparent 70%),
-        #262b20;
+        radial-gradient(500px 240px at 48% 0, #8c9642, transparent 70%),
+        radial-gradient(600px 280px at 85% 90%, #52742d, transparent 70%),
+        #1e2d15;
 
     --radius: 20px;
     --radius-sm: 12px;
