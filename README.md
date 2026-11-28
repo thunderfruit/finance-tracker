@@ -31,6 +31,7 @@ All figures are fictitious.
 - **Loans** with partial repayments and remaining balance.
 - **Workers and hires**: monthly or per-task pay, advances and final settlement, each generating its own expense.
 - **Dashboard and reports**: monthly and yearly totals, spending and income by category, net per owner.
+- **Dark interface** that uses the full window width, with colour reserved mostly for amounts and charts.
 - **Users and roles**: `admin` manages everything; `limited` has read-only access to the movements of its owners.
 
 ## Architecture

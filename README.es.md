@@ -33,6 +33,7 @@ Todas las cifras son ficticias.
 - Cuentas y subcuentas por propietario, transferencias y períodos.
 - Préstamos con pagos parciales; trabajadores con adelantos y pago final.
 - Resumen, dashboard y reportes.
+- Interfaz oscura a todo el ancho de la ventana, con el color reservado sobre todo para montos y gráficos.
 - Roles: `admin` administra todo; `limited` solo consulta los movimientos de sus propietarios.
 
 ## Estructura
