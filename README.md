@@ -8,6 +8,22 @@ Self-hosted web app to track household finances: who spent what, from which acco
 
 **Status:** in use and under active development. The interface is in Spanish and amounts are shown in Peruvian soles (S/).
 
+## Screenshots
+
+**Monthly income, spending and net**
+
+![Monthly income, spending and net](docs/img/analysis.png)
+
+**Filterable report**
+
+![Filterable report](docs/img/report.png)
+
+**Loans and repayments**
+
+![Loans and repayments](docs/img/loans.png)
+
+All figures are fictitious.
+
 ## Features
 
 - **Movements** split across categories, down to individual purchased items with quantity and unit price.
@@ -49,6 +65,7 @@ python3 -m venv venv && venv/bin/pip install -r requirements.txt
 createdb finanzas
 for f in database/[01]*.sql; do psql -v ON_ERROR_STOP=1 -d finanzas -f "$f"; done
 psql -d finanzas -f database/demo/test_data.sql   # optional fictitious data
+psql -d finanzas -f database/demo/sample_year.sql # optional: a full year, as in the screenshots
 cp .env.example backend/.env                      # then fill in your credentials
 cd backend
 ../venv/bin/python manage_users.py add <username> admin

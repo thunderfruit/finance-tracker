@@ -11,6 +11,22 @@ dashboard y reportes. Un solo servidor FastAPI sirve el API y las páginas.
 
 `app.py` es un lanzador de escritorio (GTK4/WebKit) para Linux: espera un PostgreSQL propio ya inicializado en `~/.local/share/finanzas/pgdata`. Para probar el proyecto usa los pasos de abajo.
 
+## Capturas
+
+**Ingresos, gastos y neto por mes**
+
+![Ingresos, gastos y neto por mes](docs/img/analysis.png)
+
+**Reporte con filtros**
+
+![Reporte con filtros](docs/img/report.png)
+
+**Préstamos y pagos**
+
+![Préstamos y pagos](docs/img/loans.png)
+
+Todas las cifras son ficticias.
+
 ## Funciones
 
 - Movimientos divididos por categoría, hasta cada artículo comprado.
@@ -45,6 +61,7 @@ Desde la raíz del proyecto:
 createdb finanzas
 for f in database/[01]*.sql; do psql -v ON_ERROR_STOP=1 -d finanzas -f "$f"; done
 psql -d finanzas -f database/demo/test_data.sql   # opcional: datos ficticios
+psql -d finanzas -f database/demo/sample_year.sql # opcional: un año completo, como en las capturas
 ```
 
 `database/backup.sh` hace respaldos comprimidos de la base del lanzador de escritorio.
