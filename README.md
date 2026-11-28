@@ -20,6 +20,8 @@ database/   SQL numerado (aplicar en orden), backup.sh, demo/ con datos ficticio
 
 ## Correr en local
 
+Crea la base (ver abajo), copia `.env.example` a `backend/.env` y completa tus datos.
+
 ```
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
 cd backend && ../venv/bin/uvicorn main:app --reload    # http://127.0.0.1:8000
@@ -37,6 +39,8 @@ Los volcados manuales (antes de una migración) van en `~/respaldos/finanzas/man
 dentro del repo.
 
 ## Usuarios
+
+Al principio no hay ninguno; crea el primero con `manage_users.py add <usuario> admin`.
 
 `admin` ve todo; `limited` solo los movimientos de sus propietarios. Se administran por consola:
 
