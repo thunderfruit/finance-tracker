@@ -2,23 +2,49 @@
 
 [Español](README.es.md)
 
-Household finance web app: movements split by category and purchased items, accounts and sub-accounts, loans, worker payments, dashboard and reports. FastAPI + PostgreSQL, with plain HTML/JS (no front-end framework).
+Self-hosted web app to track household finances: who spent what, from which account, and on what exactly. FastAPI and PostgreSQL on the back end, plain HTML and JavaScript on the front end.
 
 ![Summary page with demo data](docs/img/summary.png)
 
-**Status:** in use and under development. The interface is in Spanish.
+**Status:** in use and under active development. The interface is in Spanish and amounts are shown in Peruvian soles (S/).
 
-## Why it is interesting
+## Features
 
-- A movement can be broken down into categories and individual purchased items.
-- Two roles: `admin` sees everything, `limited` only the movements of its owners.
-- One server serves both the API and the pages; permission checks have their own test script.
+- **Movements** split across categories, down to individual purchased items with quantity and unit price.
+- **Accounts and sub-accounts** per owner, with transfers and grouping by period.
+- **Loans** with partial repayments and remaining balance.
+- **Workers and hires**: monthly or per-task pay, advances and final settlement, each generating its own expense.
+- **Dashboard and reports**: monthly and yearly totals, spending and income by category, net per owner.
+- **Users and roles**: `admin` manages everything; `limited` has read-only access to the movements of its owners.
 
-## Quick start
+## Architecture
+
+```
+browser (HTML + JS) ──► FastAPI (one server: API and static pages) ──► PostgreSQL
+```
+
+| Path | Contents |
+|---|---|
+| `backend/` | Routes (`main.py`), sessions and permissions (`auth.py`), connection pool (`db.py`), validation (`schemas.py`), user administration (`manage_users.py`) |
+| `frontend/` | One `X.js` per `X.html`, shared helpers in `common.js` |
+| `database/` | Numbered SQL migrations, backup script and fictitious demo data |
+| `tests/` | Tests for the summary calculations |
+| `app.py` | Optional Linux desktop launcher (GTK4/WebKit) |
+
+## Security
+
+- Passwords hashed with scrypt; only a hash of each session token is stored.
+- An account locks for 15 minutes after 5 failed logins.
+- Limited users work from an allow-list of endpoints, so a new endpoint is closed to them until it is added.
+- The interactive API docs are disabled.
+- Set `COOKIE_SECURE=1` when serving over HTTPS. It is designed for local or private use.
+
+## Getting started
 
 Requires Python 3 (developed on 3.14) and PostgreSQL.
 
 ```bash
+git clone https://github.com/thunderfruit/finance-tracker.git && cd finance-tracker
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
 createdb finanzas
 for f in database/[01]*.sql; do psql -v ON_ERROR_STOP=1 -d finanzas -f "$f"; done
@@ -29,12 +55,20 @@ cd backend
 ../venv/bin/uvicorn main:app                      # http://127.0.0.1:8000
 ```
 
+Run `manage_users.py` without arguments to see all user commands.
+
 ## Tests
 
 ```bash
 cd backend && ../venv/bin/python test_permissions.py   # with the server running
 cd .. && node --test tests/*.test.js
 ```
+
+## Limitations
+
+- Single currency and Spanish interface only.
+- The desktop launcher expects its own PostgreSQL cluster in `~/.local/share/finanzas`.
+- The permission tests write temporary data, so run them against a local database only.
 
 ## License
 

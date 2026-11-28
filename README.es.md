@@ -11,6 +11,14 @@ dashboard y reportes. Un solo servidor FastAPI sirve el API y las páginas.
 
 `app.py` es un lanzador de escritorio (GTK4/WebKit) para Linux: espera un PostgreSQL propio ya inicializado en `~/.local/share/finanzas/pgdata`. Para probar el proyecto usa los pasos de abajo.
 
+## Funciones
+
+- Movimientos divididos por categoría, hasta cada artículo comprado.
+- Cuentas y subcuentas por propietario, transferencias y períodos.
+- Préstamos con pagos parciales; trabajadores con adelantos y pago final.
+- Resumen, dashboard y reportes.
+- Roles: `admin` administra todo; `limited` solo consulta los movimientos de sus propietarios.
+
 ## Estructura
 
 ```
