@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Finanzas
+Comment=Personal finance tracker (local)
+Exec=/usr/bin/python3 /path/to/finance-tracker/app.py
+Icon=pe.adrastus.Finanzas
+Categories=Office;Finance;
+StartupWMClass=pe.adrastus.Finanzas
+Terminal=false

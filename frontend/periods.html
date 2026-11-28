@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Períodos - Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Períodos</h1>
+                <p>Agrupa movimientos en rangos de tiempo (semestres, campañas, viajes...).</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2 id="form-title">Nuevo período</h2>
+            <div class="editing-banner">Editando un registro existente</div>
+            <form id="crud-form">
+                <div class="form-grid">
+                    <label>Nombre <input type="text" id="period_name" maxlength="100" required></label>
+                    <label>Fecha inicio <input type="date" id="period_start" required></label>
+                    <label>Fecha fin <input type="date" id="period_end" required></label>
+                    <label class="span-2">Descripción <input type="text" id="period_description" maxlength="200"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar</button>
+                    <button type="button" id="cancel-edit" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Nombre</th><th>Inicio</th><th>Fin</th><th>Descripción</th><th></th></tr></thead>
+                    <tbody id="crud-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js"></script>
+    <script src="common.js?v=20261127.1"></script>
+    <script src="crud.js?v=20261127.1"></script>
+    <script src="periods.js?v=20261127.1"></script>
+</body>
+</html>

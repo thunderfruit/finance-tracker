@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reporte - Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <section class="card no-print">
+            <h2>Filtros del reporte</h2>
+            <form id="report-filters" class="form-grid">
+                <label>Propietario <select id="rep_owner_id"></select></label>
+                <label>Cuenta <select id="rep_account_id"></select></label>
+                <label>Categoría <select id="rep_category_id"></select></label>
+                <label>Período <select id="rep_period_id"></select></label>
+                <label>Desde <input type="date" id="rep_date_from"></label>
+                <label>Hasta <input type="date" id="rep_date_to"></label>
+            </form>
+            <div class="form-actions">
+                <button type="button" class="btn-primary" id="generate-report">Generar</button>
+                <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+            </div>
+        </section>
+
+        <div class="page-header">
+            <div>
+                <h1>Reporte de movimientos</h1>
+                <p id="report-subtitle"></p>
+            </div>
+        </div>
+
+        <section class="kpis">
+            <div class="kpi"><div class="kpi-label">Ingresos</div><div class="kpi-value amount-positive" id="rep-income">—</div></div>
+            <div class="kpi"><div class="kpi-label">Gastos</div><div class="kpi-value amount-negative" id="rep-expense">—</div></div>
+            <div class="kpi"><div class="kpi-label">Neto</div><div class="kpi-value" id="rep-net">—</div></div>
+        </section>
+
+        <section class="card">
+            <h2>Totales por categoría</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Categoría</th><th>Tipo</th><th class="num">Movimientos</th><th class="num">Total</th></tr></thead>
+                    <tbody id="report-categories"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Detalle</h2>
+                <button type="button" class="btn-sm no-print" id="toggle-all-items">Expandir / contraer compras</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Fecha</th><th>Descripción</th><th>Cuenta</th><th>Categoría</th><th class="num">Monto</th></tr></thead>
+                    <tbody id="report-content"></tbody>
+                    <tfoot><tr><th colspan="4">Total general</th><th class="num" id="report-grand-total">—</th></tr></tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js"></script>
+    <script src="common.js?v=20261127.1"></script>
+    <script src="report.js?v=20261127.1"></script>
+</body>
+</html>

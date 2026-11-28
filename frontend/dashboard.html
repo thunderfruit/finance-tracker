@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumen - Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="topbar"><h1 id="greeting">Resumen</h1><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="ov-grid">
+            <section class="card">
+                <div class="muted">Balance total</div>
+                <div class="ov-big" id="ov-balance">—</div>
+                <div class="ov-delta" id="ov-balance-delta"></div>
+                <div class="ov-actions">
+                    <a class="btn btn-primary" id="ov-new" href="index.html" hidden>Nuevo movimiento</a>
+                    <a class="btn" href="index.html">Ver movimientos</a>
+                </div>
+                <div class="ov-accounts" id="ov-accounts"></div>
+            </section>
+            <section class="card ov-tiles" id="ov-tiles" aria-label="Este mes"></section>
+            <section class="card">
+                <div class="card-header">
+                    <h2>Por mes</h2>
+                    <div class="ov-legend"><span><i class="ov-in"></i>Ingresos</span><span><i class="ov-out"></i>Gastos</span></div>
+                </div>
+                <div class="ov-chart" id="ov-chart" role="img"></div>
+            </section>
+            <section class="card">
+                <h2>Gastos del mes</h2>
+                <div id="ov-categories"></div>
+                <div id="ov-loans-block" hidden><h2>Préstamos</h2><div id="ov-loans"></div></div>
+            </section>
+            <section class="card ov-wide">
+                <div class="card-header">
+                    <h2>Últimos movimientos</h2>
+                    <input type="search" class="ov-search" id="ov-search" placeholder="Buscar" aria-label="Buscar movimiento">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Cuenta</th><th class="num">Total</th></tr></thead>
+                        <tbody id="ov-movements"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Análisis</h2>
+                <p>Ingresos y gastos según los filtros. Las transferencias entre cuentas no se cuentan como ingreso ni gasto.</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <form id="dashboard-filters" class="form-grid">
+                <label>Rango
+                    <select id="dash_preset">
+                        <option value="all">Todo</option>
+                        <option value="month">Este mes</option>
+                        <option value="last3">Últimos 3 meses</option>
+                        <option value="year">Este año</option>
+                        <option value="custom">Personalizado</option>
+                    </select>
+                </label>
+                <label>Desde <input type="date" id="dash_date_from"></label>
+                <label>Hasta <input type="date" id="dash_date_to"></label>
+                <label>Propietario <select id="dash_owner_id"></select></label>
+                <label>Cuenta <select id="dash_account_id"></select></label>
+                <label>Período <select id="dash_period_id"></select></label>
+            </form>
+        </section>
+
+        <section class="kpis">
+            <div class="kpi">
+                <div class="kpi-label"><span class="kpi-swatch" style="background: var(--series-income)"></span>Ingresos</div>
+                <div class="kpi-value" id="kpi-income">—</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label"><span class="kpi-swatch" style="background: var(--series-expense)"></span>Gastos</div>
+                <div class="kpi-value" id="kpi-expense">—</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">Neto (ingresos − gastos)</div>
+                <div class="kpi-value" id="kpi-net">—</div>
+                <div class="kpi-sub" id="kpi-savings"></div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">Balance histórico</div>
+                <div class="kpi-value" id="kpi-balance">—</div>
+                <div class="kpi-sub">Todos los movimientos, sin filtros</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header"><h2>Ingresos vs. gastos por mes</h2></div>
+            <div class="chart-box tall"><canvas id="monthly-chart" aria-label="Ingresos, gastos y neto por mes" role="img"></canvas></div>
+        </section>
+
+        <div class="grid-2">
+            <section class="card">
+                <div class="card-header"><h2>Gastos por categoría</h2></div>
+                <div class="chart-box"><canvas id="expense-category-chart" aria-label="Gastos por categoría" role="img"></canvas></div>
+            </section>
+            <section class="card">
+                <div class="card-header"><h2>Ingresos por categoría</h2></div>
+                <div class="chart-box"><canvas id="income-category-chart" aria-label="Ingresos por categoría" role="img"></canvas></div>
+            </section>
+            <section class="card">
+                <div class="card-header"><h2>Neto por propietario</h2></div>
+                <div class="chart-box"><canvas id="owner-chart" aria-label="Neto por propietario" role="img"></canvas></div>
+            </section>
+            <section class="card">
+                <div class="card-header"><h2>Por año</h2></div>
+                <div class="chart-box"><canvas id="yearly-chart" aria-label="Ingresos y gastos por año" role="img"></canvas></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js"></script>
+    <script src="common.js?v=20261127.1"></script>
+    <script src="dashboard.js?v=20261127.1"></script>
+    <script src="summary.js?v=20261127.1"></script>
+</body>
+</html>

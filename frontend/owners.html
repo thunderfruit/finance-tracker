@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Propietarios - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Propietarios y cuentas</h1>
+                <p>Personas o fondos a los que pertenece cada movimiento, y las cuentas de dinero de cada uno.</p>
+            </div>
+            <span class="muted small" id="accounts-summary"></span>
+        </div>
+
+        <section class="card">
+            <h2 id="form-title">Nuevo propietario</h2>
+            <div class="editing-banner">Editando un registro existente</div>
+            <form id="crud-form">
+                <div class="form-grid">
+                    <label>Nombre <input type="text" id="owner_name" maxlength="100" required></label>
+                    <label class="span-2">Descripción <input type="text" id="owner_description" maxlength="200"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar</button>
+                    <button type="button" id="cancel-edit" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Propietarios</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Nombre</th><th>Descripción</th><th></th></tr></thead>
+                    <tbody id="crud-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 id="account-form-title">Nueva cuenta</h2>
+            <div class="editing-banner">Editando un registro existente</div>
+            <form id="account-crud-form">
+                <div class="form-grid">
+                    <label>Propietario <select id="account_owner_id" required></select></label>
+                    <label>Dentro de la cuenta <select id="account_parent_id"></select></label>
+                    <label>Nombre <input type="text" id="account_name" maxlength="100" required></label>
+                    <label>Tipo <select id="account_type" required></select></label>
+                    <label class="span-2">Descripción <input type="text" id="account_description" maxlength="200"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar</button>
+                    <button type="button" id="account-cancel-edit" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Cuentas de cada propietario</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Propietario</th><th>Cuenta</th><th>Tipo</th><th>Descripción</th><th class="num">Saldo</th><th></th></tr></thead>
+                    <tbody id="account-crud-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="common.js?v=20261127.1"></script>
+    <script src="crud.js?v=20261127.1"></script>
+    <script src="owners.js?v=20261127.1"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Catálogo de productos</h1>
+                <p>Productos frecuentes para agregarlos rápido al registrar una compra.</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2 id="form-title">Nuevo producto</h2>
+            <div class="editing-banner">Editando un registro existente</div>
+            <form id="crud-form">
+                <div class="form-grid">
+                    <label>Categoría <select id="catalog_category_id" required></select></label>
+                    <label>Nombre <input type="text" id="catalog_name" maxlength="100" required></label>
+                    <label>Unidad <input type="text" id="catalog_unit" maxlength="50" required placeholder="ej: kg, un, l" list="unit-options"></label>
+                    <datalist id="unit-options"><option value="un"><option value="kg"><option value="g"><option value="l"><option value="ml"><option value="paquete"><option value="caja"><option value="docena"></datalist>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar</button>
+                    <button type="button" id="cancel-edit" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Producto</th><th>Unidad</th><th>Categoría</th><th class="num">Compras</th><th></th></tr></thead>
+                    <tbody id="crud-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Artículos comprados</h2>
+                    <p class="muted small">Enlaza los artículos de tus compras a un producto del catálogo para agrupar los repetidos. Las compras nuevas con el mismo nombre se enlazan solas.</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <label>Buscar <input type="search" id="names-search" placeholder="Nombre del artículo"></label>
+                <label class="check-label"><input type="checkbox" id="names-unlinked" checked> Solo sin enlazar</label>
+            </div>
+            <div class="link-bar" id="link-bar" hidden>
+                <span id="link-count"></span>
+                <select id="link-target" aria-label="Producto del catálogo"></select>
+                <button type="button" class="btn-primary btn-sm" id="link-selected">Enlazar</button>
+                <button type="button" class="btn-sm" id="create-from-selected">Crear producto con estos</button>
+                <button type="button" class="btn-ghost btn-sm" id="clear-selected">Quitar selección</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th><input type="checkbox" id="names-select-all" aria-label="Seleccionar todos"></th>
+                        <th>Artículo</th><th class="num">Veces</th><th class="num">Total</th><th>Enlazado a</th>
+                    </tr></thead>
+                    <tbody id="names-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="common.js?v=20261127.1"></script>
+    <script src="crud.js?v=20261127.1"></script>
+    <script src="catalog.js?v=20261127.1"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css?v=20261127.2">
+</head>
+<body>
+    <main>
+        <section class="card login-card">
+            <h1 class="login-banner">Bienvenido a <b>Finanzas</b></h1>
+            <form id="login-form">
+                <label>Usuario <input type="text" id="username" autocomplete="username" autocapitalize="none" required></label>
+                <label>Contraseña <input type="password" id="password" autocomplete="current-password" required></label>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="common.js?v=20261127.1"></script>
+    <script>
+        document.getElementById("login-form").addEventListener("submit", async event => {
+            event.preventDefault();
+            const button = event.target.querySelector("button");
+            button.disabled = true;
+            const ok = await withErrorToast(() => api("/login", {
+                method: "POST",
+                body: {
+                    username: document.getElementById("username").value,
+                    password: document.getElementById("password").value,
+                },
+            }));
+            button.disabled = false;
+            if (ok) location.href = "dashboard.html";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Préstamos - Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Préstamos</h1>
+                <p>Dinero prestado a terceros y sus pagos. El préstamo registra una salida en la cuenta elegida y cada pago una entrada.</p>
+            </div>
+            <span class="muted small" id="loans-summary"></span>
+        </div>
+
+        <section class="card">
+            <h2>Nuevo préstamo</h2>
+            <form id="loan-form">
+                <div class="form-grid">
+                    <label>Deudor <input type="text" id="borrower_name" maxlength="100" required></label>
+                    <label>Monto total (S/) <input type="number" step="0.01" min="0.01" id="total_amount" required></label>
+                    <label>Fecha <input type="date" id="loan_date" required></label>
+                    <label>Sale de la cuenta <select id="loan_account_id" required></select></label>
+                    <label>Categoría <select id="loan_category_id" required></select></label>
+                    <label class="span-2">Descripción <input type="text" id="loan_description" maxlength="100"></label>
+                    <label class="span-2">Notas <input type="text" id="loan_notes"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Crear préstamo</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="card-header">
+            <h2>Préstamos registrados</h2>
+            <label style="flex-direction: row; align-items: center; gap: 8px;">
+                Propietario <select id="filter_owner_id" style="width: auto;"></select>
+            </label>
+            <label style="flex-direction: row; align-items: center; gap: 8px;">
+                <input type="checkbox" id="show_paid" style="width: auto;"> Mostrar pagados
+            </label>
+        </div>
+        <div id="loans-list" class="loan-grid"></div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js"></script>
+    <script src="common.js?v=20261127.1"></script>
+    <script src="loans.js?v=20261127.1"></script>
+</body>
+</html>

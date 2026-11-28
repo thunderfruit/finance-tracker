@@ -1,0 +1,6 @@
+venv/
+.env
+__pycache__/
+# Database dumps (personal financial data): never commit
+/*.sql
+respaldo_*.sql

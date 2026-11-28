@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Productos - Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Gastos por producto</h1>
+                <p>Cuánto se gastó en cada producto del catálogo y cómo cambió su precio.</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <form id="product-filters" class="form-grid">
+                <label>Propietario <select id="prod_owner_id"></select></label>
+                <label>Período <select id="prod_period_id"></select></label>
+                <label>Desde <input type="date" id="prod_date_from"></label>
+                <label>Hasta <input type="date" id="prod_date_to"></label>
+                <label class="check-label"><input type="checkbox" id="prod_unlinked"> Incluir artículos sin enlazar</label>
+            </form>
+        </section>
+
+        <section class="kpis">
+            <div class="kpi"><div class="kpi-label">Total gastado</div><div class="kpi-value" id="prod-total">—</div></div>
+            <div class="kpi"><div class="kpi-label">Productos</div><div class="kpi-value" id="prod-count">—</div></div>
+            <div class="kpi"><div class="kpi-label">Compras</div><div class="kpi-value" id="prod-purchases">—</div><div class="kpi-sub" id="prod-unlinked-note"></div></div>
+        </section>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th>Producto</th><th>Categoría</th><th class="num">Veces</th><th class="num">Cantidad</th>
+                        <th class="num">Total</th><th class="num">P. unit. último</th><th class="num">Mín – máx</th><th></th>
+                    </tr></thead>
+                    <tbody id="products-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js"></script>
+    <script src="common.js?v=20261127.1"></script>
+    <script src="products.js?v=20261127.1"></script>
+</body>
+</html>

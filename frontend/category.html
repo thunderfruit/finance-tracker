@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categorías - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Categorías</h1>
+                <p>Clasifica tus movimientos como ingreso, gasto o transferencia.</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2 id="form-title">Nueva categoría</h2>
+            <div class="editing-banner">Editando un registro existente</div>
+            <form id="crud-form">
+                <div class="form-grid">
+                    <label>Nombre <input type="text" id="cat_name" maxlength="100" required></label>
+                    <label>Tipo
+                        <select id="cat_type" required>
+                            <option value="expense">Gasto</option>
+                            <option value="income">Ingreso</option>
+                            <option value="transfer">Transferencia</option>
+                        </select>
+                    </label>
+                    <label>Dentro de la categoría <select id="cat_parent_id"></select></label>
+                    <label class="span-2">Descripción <input type="text" id="cat_description" maxlength="200"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar</button>
+                    <button type="button" id="cancel-edit" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Nombre</th><th>Tipo</th><th>Descripción</th><th></th></tr></thead>
+                    <tbody id="crud-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="common.js?v=20261127.1"></script>
+    <script src="crud.js?v=20261127.1"></script>
+    <script src="category.js?v=20261127.1"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movimientos - Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css?v=20261127.1">
+</head>
+<body>
+    <header class="topbar"><nav id="main-nav"></nav></header>
+
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Movimientos</h1>
+                <p>Registra ingresos, gastos y transferencias con su detalle por categoría.</p>
+            </div>
+        </div>
+
+        <section class="card" id="movement-card" hidden>
+            <div class="card-header">
+                <h2 id="movement-form-title">Nuevo movimiento</h2>
+            </div>
+            <div class="editing-banner" id="editing-banner"></div>
+
+            <form id="movement-form" novalidate>
+                <div class="form-grid">
+                    <label>Fecha <input type="date" id="date" required></label>
+                    <label>Cuenta <select id="account_id" required></select></label>
+                    <label>Subcuenta <select id="subaccount_id"></select></label>
+                    <label>Período
+                        <select id="period_id"></select>
+                    </label>
+                    <label class="span-2">Descripción
+                        <input type="text" id="description" maxlength="100" placeholder="ej: Compras en el mercado">
+                    </label>
+                    <label class="span-2">Notas
+                        <input type="text" id="notes" placeholder="Opcional">
+                    </label>
+                </div>
+
+                <h3 style="margin-top: 20px;">Detalle por categoría</h3>
+                <div id="detail-rows"></div>
+                <button type="button" id="add-detail-row" class="btn-ghost">+ Agregar categoría</button>
+
+                <div class="total-bar">
+                    <span>Total del movimiento</span>
+                    <strong id="global-total-display">S/ 0.00</strong>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submit-btn">Guardar movimiento</button>
+                    <button type="button" id="cancel-edit" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Historial</h2>
+                <span class="muted small" id="movements-summary"></span>
+            </div>
+
+            <form id="filter-form" class="form-grid" style="margin-bottom: 16px;">
+                <label>Propietario <select id="filter_owner_id"></select></label>
+                <label>Cuenta <select id="filter_account_id"></select></label>
+                <label>Categoría <select id="filter_category_id"></select></label>
+                <label>Período <select id="filter_period_id"></select></label>
+                <label>Desde <input type="date" id="filter_date_from"></label>
+                <label>Hasta <input type="date" id="filter_date_to"></label>
+                <label class="checkbox-label" id="review-filter" hidden>
+                    <input type="checkbox" id="filter_needs_review"> Solo por revisar
+                </label>
+                <button type="button" id="clear-filters" class="btn-ghost">Limpiar filtros</button>
+            </form>
+
+            <div class="table-wrap">
+                <table id="movements-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th><th>Descripción</th><th>Categorías</th>
+                            <th class="num">Total</th><th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="movements-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js"></script>
+    <script src="common.js?v=20261127.1"></script>
+    <script src="index.js?v=20261127.1"></script>
+</body>
+</html>
